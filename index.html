@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Schedule AI - Smart Hospital System</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#f4f6f9;
+}
+
+/* LOGIN PAGE */
+.login-wrapper{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+position:relative;
+}
+
+.login-card{
+background:white;
+padding:40px;
+width:380px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+.login-card h2{color:#1e3c72;}
+
+.login-card input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.btn-group{
+display:flex;
+justify-content:space-between;
+}
+
+.signup-btn,.login-btn{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+.signup-btn{background:#2e7d32;}
+.login-btn{background:#1565c0;}
+
+.forgot{color:red;cursor:pointer;}
+
+.sos-btn{
+position:absolute;
+top:20px;
+right:20px;
+background:red;
+color:white;
+border:none;
+border-radius:50%;
+width:60px;
+height:60px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* MENU */
+.container{
+display:none;
+text-align:center;
+margin-top:60px;
+}
+
+.box{
+display:inline-block;
+width:220px;
+height:120px;
+line-height:120px;
+margin:20px;
+color:white;
+font-size:18px;
+border-radius:12px;
+cursor:pointer;
+}
+
+.green{background:#43a047;}
+.blue{background:#1e88e5;}
+.red{background:#e53935;}
+.yellow{background:#fbc02d;color:black;}
+
+button{
+padding:8px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:5px;
+}
+
+.back-btn{background:gray;color:white;}
+.clear-btn{background:#d32f2f;color:white;}
+.book-btn{background:#2e7d32;color:white;float:right;}
+
+/* FULLSCREEN */
+.fullscreen{
+display:none;
+padding:20px;
+}
+
+form{
+max-width:1000px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,select{
+padding:8px;
+width:95%;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.button-area{
+grid-column:span 2;
+margin-top:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#1e3c72;
+color:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+.cancel-btn{
+background:red;
+color:white;
+padding:5px 10px;
+border:none;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-wrapper">
+<button class="sos-btn" onclick="sos()">SOS</button>
+
+<div class="login-card">
+<h2>🏥 SCHEDULE AI</h2>
+<input type="text" id="username" placeholder="User Name">
+<input type="password" id="password" placeholder="Password">
+
+<div class="btn-group">
+<button class="signup-btn" onclick="signup()">Sign Up</button>
+<button class="login-btn" onclick="login()">Login</button>
+</div>
+<p class="forgot">Forgot Password?</p>
+</div>
+</div>
+
+<!-- MENU -->
+<div class="container" id="menu">
+<div class="box green" onclick="showSection('book')">Book Appointment</div>
+<div class="box blue" onclick="showSection('view')">View Appointment</div>
+<div class="box red" onclick="showSection('cancel')">Cancel Appointment</div>
+<div class="box yellow" onclick="showSection('history')">History</div>
+<br>
+<button class="back-btn" onclick="logout()">Logout</button>
+<button class="clear-btn" onclick="clearAllData()">Clear All Data</button>
+</div>
+
+<!-- BOOK -->
+<div class="fullscreen" id="book">
+<h2 align="center">Book Appointment</h2>
+
+<form id="appointmentForm">
+
+<input type="text" id="pname" placeholder="Patient Name" required>
+<input type="number" id="age" placeholder="Age" required>
+<select id="gender" required>
+<option value="">Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Others</option>
+</select>
+<input type="text" id="phone" placeholder="Patient Phone" required>
+
+<!-- Guardian -->
+<input type="text" id="gname" placeholder="Guardian Name" required>
+<input type="text" id="gphone" placeholder="Guardian Mobile" required>
+<input type="text" id="gaddress" placeholder="Guardian Address" required>
+<input type="text" id="relation" placeholder="Relation with Patient" required>
+
+<!-- Doctors -->
+<select id="doctor" required>
+<option value="">Select Doctor</option>
+<option value="10:00-16:00">Dr. Naresh Trehan - Cardiac Surgeon (10:00-16:00)</option>
+<option value="13:00-15:00">Dr. Sandeep Vaishya - Neurosurgeon (13:00-15:00)</option>
+<option value="09:00-14:00">Dr. Devi Prasad Shetty - Cardiac Surgeon (09:00-14:00)</option>
+<option value="10:00-15:00">Dr. Sandeep Budhiraja - Full Body Checkup (10:00-15:00)</option>
+<option value="11:00-16:00">Dr. Rommel Tickoo - Full Body Checkup (11:00-16:00)</option>
+<option value="10:30-15:30">Dr. Arun Saroha - Neurosurgeon (10:30-15:30)</option>
+<option value="09:00-14:00">Dr. Meenakshi Jain - Internal Medicine (09:00-14:00)</option>
+<option value="11:00-16:00">Dr. (Prof) Sumit Sinha - Neurosurgeon (11:00-16:00)</option>
+<option value="10:00-16:00">Dr. B. Sridhar - Internal Medicine (10:00-16:00)</option>
+<option value="12:00-17:00">Dr. Aditya Arun Atal - Neurosurgeon (12:00-17:00)</option>
+</select>
+
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+
+<div class="button-area">
+<button type="button" class="clear-btn" onclick="appointmentForm.reset()">Clear</button>
+<button type="button" class="back-btn" onclick="goBack()">Back</button>
+<button type="button" class="book-btn" onclick="bookAppointment()">Book</button>
+</div>
+
+</form>
+</div>
+<!-- BOOK APPOINTMENT SECTION -->
+<div id="book" style="display:none; padding:20px;">
+
+<h2>Book Appointment</h2>
+
+<form id="appointmentForm">
+    
+    <input type="text" id="patientName" placeholder="Patient Name" required><br><br>
+    
+    <input type="text" id="doctorName" placeholder="Doctor Name" required><br><br>
+    
+    <input type="date" id="appointmentDate" required><br><br>
+    
+    <input type="time" id="appointmentTime" required><br><br>
+    
+    <button type="submit">Book Appointment</button>
+
+</form>
+
+</div>
+
+<!-- VIEW -->
+<div class="fullscreen" id="view">
+<h2 align="center">View Appointments</h2>
+<table id="viewTable">
+<tr>
+<th>Name</th>
+<th>Guardian</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+</table>
+<button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- CANCEL -->
+<div class="fullscreen" id="cancel">
+<h2 align="center">Cancel Appointment</h2>
+<table id="cancelTable">
+<tr>
+<th>Name</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Cancel</th>
+</tr>
+</table>
+<button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- HISTORY -->
+<div class="fullscreen" id="history">
+<h2 align="center">History</h2>
+<table id="historyTable">
+<tr>
+<th>Name</th>
+<th>Status</th>
+<th>Date</th>
+<th>Time</th>
+<th>Doctor</th>
+<th>Booked At</th>
+<th>Cancelled At</th>
+<th>Reason</th>
+</tr>
+</table>
+<button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<script>
+
+/* SIGNUP */
+function signup(){
+if(localStorage.getItem(username.value)){
+alert("User already exists");
+return;
+}
+localStorage.setItem(username.value,password.value);
+alert("Signup Successful");
+}
+
+/* LOGIN */
+function login(){
+let pass=localStorage.getItem(username.value);
+if(pass && pass===password.value){
+loginPage.style.display="none";
+menu.style.display="block";
+}else{
+alert("Invalid Login");
+}
+}
+
+/* LOGOUT */
+function logout(){
+menu.style.display="none";
+loginPage.style.display="flex";
+}
+
+/* BOOK */
+function bookAppointment(){
+
+// Date validation
+let selectedDate = new Date(date.value);
+let today = new Date();
+today.setHours(0,0,0,0);
+
+let oneMonthLater = new Date();
+oneMonthLater.setMonth(oneMonthLater.getMonth() + 1);
+oneMonthLater.setHours(0,0,0,0);
+
+if(selectedDate < today || selectedDate > oneMonthLater){
+alert("Appointment allowed only from today up to 1 month.");
+return;
+}
+
+let slot=doctor.value.split("-");
+let selected=time.value;
+
+if(selected<slot[0] || selected>slot[1]){
+alert("Doctor not available at selected time");
+return;
+}
+
+let appointment={
+name:pname.value,
+guardian:gname.value,
+doctor:doctor.options[doctor.selectedIndex].text,
+date:date.value,
+time:time.value,
+status:"Booked",
+bookedAt:new Date().toLocaleString(),
+cancelledAt:"",
+reason:""
+};
+
+let data=JSON.parse(localStorage.getItem("appointments"))||[];
+data.unshift(appointment);
+localStorage.setItem("appointments",JSON.stringify(data));
+
+alert("Appointment Booked Successfully");
+
+}
+
+/* LOAD TABLES */
+function loadTables(){
+let data=JSON.parse(localStorage.getItem("appointments"))||[];
+
+viewTable.innerHTML=viewTable.rows[0].outerHTML;
+cancelTable.innerHTML=cancelTable.rows[0].outerHTML;
+historyTable.innerHTML=historyTable.rows[0].outerHTML;
+
+data.forEach((a,index)=>{
+
+if(a.status=="Booked"){
+viewTable.innerHTML+=`<tr>
+<td>${a.name}</td>
+<td>${a.guardian}</td>
+<td>${a.doctor}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td>${a.status}</td>
+</tr>`;
+
+cancelTable.innerHTML+=`<tr>
+<td>${a.name}</td>
+<td>${a.doctor}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td><button class="cancel-btn" onclick="cancelAppointment(${index})">Cancel</button></td>
+</tr>`;
+}
+
+historyTable.innerHTML+=`<tr>
+<td>${a.name}</td>
+<td>${a.status}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td>${a.doctor}</td>
+<td>${a.bookedAt}</td>
+<td>${a.cancelledAt||""}</td>
+<td>${a.reason||""}</td>
+</tr>`;
+});
+}
+
+/* CANCEL */
+function cancelAppointment(index){
+let reason=prompt("Enter cancellation reason:");
+if(reason){
+let data=JSON.parse(localStorage.getItem("appointments"));
+data[index].status="Cancelled";
+data[index].cancelledAt=new Date().toLocaleString();
+data[index].reason=reason;
+localStorage.setItem("appointments",JSON.stringify(data));
+loadTables();
+}
+}
+
+/* SOS */
+function sos(){
+let g=prompt("Guardian Name:");
+let p=prompt("Guardian Phone:");
+let d=prompt("Emergency Description:");
+if(g && p && d){
+let appointment={
+name:"Emergency Patient",
+guardian:g,
+doctor:"Emergency Doctor Assigned",
+date:new Date().toLocaleDateString(),
+time:new Date().toLocaleTimeString(),
+status:"Emergency",
+bookedAt:new Date().toLocaleString(),
+cancelledAt:"",
+reason:d
+};
+let data=JSON.parse(localStorage.getItem("appointments"))||[];
+data.unshift(appointment);
+localStorage.setItem("appointments",JSON.stringify(data));
+alert("Emergency Appointment Booked");
+}
+}
+
+/* NAVIGATION */
+function showSection(id){
+menu.style.display="none";
+document.getElementById(id).style.display="block";
+loadTables();
+}
+
+function goBack(){
+document.querySelectorAll(".fullscreen").forEach(e=>e.style.display="none");
+menu.style.display="block";
+}
+
+function clearAllData(){
+localStorage.removeItem("appointments");
+alert("All Data Cleared");
+}
+
+</script>
+<script>
+document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const appointmentData = {
+        patientName: document.getElementById("patientName").value,
+        doctorName: document.getElementById("doctorName").value,
+        appointmentDate: document.getElementById("appointmentDate").value,
+        appointmentTime: document.getElementById("appointmentTime").value
+    };
+
+    fetch("http://localhost:8080/api/appointments", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(appointmentData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert("Appointment Booked Successfully!");
+        document.getElementById("appointmentForm").reset();
+    })
+    .catch(error => {
+        alert("Error booking appointment!");
+        console.error(error);
+    });
+});
+</script>
+</body>
+</html>
